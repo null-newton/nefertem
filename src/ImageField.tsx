@@ -54,10 +54,10 @@ export function ImageField({ value, onChange, onBusyChange, disabled, demo, titl
     <span className="image-field-title">{title ?? m.optional}</span>
     {note && <p className="small-text image-field-note">{note}</p>}
     <input ref={picker} hidden type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={event => void upload(event)} disabled={disabled || uploading || demo} aria-label={m.choose} />
-    <button type="button" className="button outline" disabled={disabled || uploading || demo} onClick={() => picker.current?.click()}><Upload size={17} />{uploading ? m.uploading : m.upload}</button>
+    <button type="button" className="button outline" disabled={disabled || uploading || demo} onClick={() => picker.current?.click()}><Upload size={18} strokeWidth={1.5} />{uploading ? m.uploading : m.upload}</button>
     <p className="small-text">{demo ? m.demoHint : m.hint}</p>
     {uploading && <p role="status" className="small-text">{m.busy}</p>}
-    {url && <div className="image-field-preview">{failedUrl !== url ? <img src={url} alt={m.previewAlt} onError={() => setFailedUrl(url)} /> : <p>{m.cannotLoad}</p>}<button type="button" aria-label={m.remove} disabled={disabled || uploading} onClick={() => { onChange(''); setError('') }}><X size={18} /></button></div>}
+    {url && <div className="image-field-preview">{failedUrl !== url ? <img src={url} alt={m.previewAlt} onError={() => setFailedUrl(url)} /> : <p>{m.cannotLoad}</p>}<button type="button" aria-label={m.remove} disabled={disabled || uploading} onClick={() => { onChange(''); setError('') }}><X size={18} strokeWidth={1.5} /></button></div>}
     <label>{m.paste}<input type="url" placeholder="https://…" value={value} disabled={disabled || uploading} onChange={event => { onChange(event.target.value); setError('') }} /></label>
     {error && <p role="alert" className="form-error">{error}</p>}
   </div>

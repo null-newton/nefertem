@@ -86,15 +86,15 @@ export function MailPage() {
         <button role="tab" aria-selected={folder === 'out'} className={folder === 'out' ? 'active' : ''} onClick={() => setFolder('out')}>{s.sent}</button>
       </div>
       <div className="mail-actions">
-        <button className="button outline" disabled={syncing || d.demo} onClick={() => void sync()}><RefreshCw size={16} className={syncing ? 'spin' : ''} />{syncing ? s.refreshing : s.refresh}</button>
-        <button className="button dark" onClick={() => { setNotice(''); setDraft({ to: '', cc: '', subject: '', text: '' }) }}><Plus size={17} />{s.compose}</button>
+        <button className="button outline" disabled={syncing || d.demo} onClick={() => void sync()}><RefreshCw size={18} strokeWidth={1.5} className={syncing ? 'spin' : ''} />{syncing ? s.refreshing : s.refresh}</button>
+        <button className="button dark" onClick={() => { setNotice(''); setDraft({ to: '', cc: '', subject: '', text: '' }) }}><Plus size={18} strokeWidth={1.5} />{s.compose}</button>
       </div>
     </div>
     <SearchBox value={search} onChange={setSearch} />
     <div className="table-wrap"><table className="mail-table"><thead><tr><th>{folder === 'in' ? s.from : s.to}</th><th>{s.subject}</th><th>{s.date}</th></tr></thead><tbody>
       {shown.map(m => <tr key={m.id} className={m.is_read ? '' : 'unread'} onClick={() => void openMessage(m)}>
         <td>{folder === 'in' ? nameOf(m.from_address) : m.to_addresses.join(', ')}</td>
-        <td><button className="mail-open" aria-label={s.open(m.subject || s.noSubject)} onClick={e => { e.stopPropagation(); void openMessage(m) }}>{m.subject || s.noSubject}</button>{m.attachments.length > 0 && <Paperclip size={13} className="mail-clip" aria-label={s.attachments} />}<span className="table-sub">{m.text_body.replace(/\s+/g, ' ').slice(0, 110)}</span></td>
+        <td><button className="mail-open" aria-label={s.open(m.subject || s.noSubject)} onClick={e => { e.stopPropagation(); void openMessage(m) }}>{m.subject || s.noSubject}</button>{m.attachments.length > 0 && <Paperclip size={18} strokeWidth={1.5} className="mail-clip" aria-label={s.attachments} />}<span className="table-sub">{m.text_body.replace(/\s+/g, ' ').slice(0, 110)}</span></td>
         <td className="mail-date">{date(m.created_at)}</td>
       </tr>)}
       {!shown.length && <tr><td colSpan={3}>{folder === 'in' ? s.emptyInbox : s.emptySent}</td></tr>}
@@ -121,9 +121,9 @@ function MessageView({ message: m, onClose, onReply, onDelete }: { message: Mail
   return <Modal title={m.subject || s.noSubject} onClose={onClose}>
     <dl className="mail-meta"><dt>{s.from}</dt><dd>{m.from_address}</dd><dt>{s.to}</dt><dd>{m.to_addresses.join(', ')}</dd>{m.cc_addresses.length > 0 && <><dt>Cc</dt><dd>{m.cc_addresses.join(', ')}</dd></>}<dt>{s.date}</dt><dd>{when}</dd></dl>
     {m.html_body ? <iframe className="mail-frame" title={m.subject || s.noSubject} sandbox="allow-popups allow-popups-to-escape-sandbox" srcDoc={frameDoc(m.html_body)} /> : <pre className="mail-text">{m.text_body}</pre>}
-    {m.attachments.length > 0 && <div className="mail-attachments"><span className="eyebrow">{s.attachments}</span>{m.attachments.map(a => <button key={a.id} type="button" className="small-button" onClick={() => void download(a.id)}><Paperclip size={14} />{a.filename || a.id}{a.size ? ` · ${Math.max(1, Math.round(a.size / 1024))} kB` : ''}</button>)}</div>}
+    {m.attachments.length > 0 && <div className="mail-attachments"><span className="eyebrow">{s.attachments}</span>{m.attachments.map(a => <button key={a.id} type="button" className="small-button" onClick={() => void download(a.id)}><Paperclip size={18} strokeWidth={1.5} />{a.filename || a.id}{a.size ? ` · ${Math.max(1, Math.round(a.size / 1024))} kB` : ''}</button>)}</div>}
     {error && <p role="alert" className="form-error">{error}</p>}
-    <div className="form-actions"><button className="button outline" onClick={onDelete}><Trash2 size={16} />{t.common.delete}</button><button className="button dark" onClick={onReply}><Reply size={16} />{s.reply}</button></div>
+    <div className="form-actions"><button className="button outline" onClick={onDelete}><Trash2 size={18} strokeWidth={1.5} />{t.common.delete}</button><button className="button dark" onClick={onReply}><Reply size={18} strokeWidth={1.5} />{s.reply}</button></div>
   </Modal>
 }
 
@@ -150,6 +150,6 @@ function Compose({ draft, onClose, onSent }: { draft: Draft; onClose: () => void
     <label>{s.subject}<input required maxLength={300} value={v.subject} onChange={e => setV({ ...v, subject: e.target.value })} /></label>
     <label>{s.body}<textarea required rows={10} maxLength={50000} value={v.text} onChange={e => setV({ ...v, text: e.target.value })} /></label>
     {error && <p role="alert" className="form-error">{error}</p>}
-    <div className="form-actions"><button type="button" className="button outline" onClick={onClose}>{t.common.cancel}</button><button className="button dark" disabled={busy}>{busy ? s.sending : s.send}<Send size={16} /></button></div>
+    <div className="form-actions"><button type="button" className="button outline" onClick={onClose}>{t.common.cancel}</button><button className="button dark" disabled={busy}>{busy ? s.sending : s.send}<Send size={18} strokeWidth={1.5} /></button></div>
   </form></Modal>
 }
